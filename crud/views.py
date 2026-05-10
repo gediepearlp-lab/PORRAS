@@ -1,7 +1,8 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
-from .models import Genders
+from .models import Genders, Users 
+from django.contrib.auth.hashers import make_password
 
 # Create your views here.
 
@@ -72,3 +73,55 @@ def delete_gender(request, genderId):
             return render(request, 'gender/DeleteGender.html', data)
     except Exception as e:
         return HttpResponse(f'Error occurred during delete gender: {e}')
+    
+def user_list(request):
+    try:
+        userObj = Users.objects.select_related('gender') # SELECT * FROM tbl_users INNER JOIN tbl_genders ON tbl_users.gender_id = tbl.genders.gender_id;
+        data = {
+            'users': userObj
+        }
+        return render(request, 'user/UserList.html', data)
+    except Exception as e:
+        return HttpResponse(f'Error occurred during load users: {e}')
+
+def add_user(request):
+    try:
+        if request.method == 'POST':
+            fullName = request.POST.get('full_name')
+            gender = request.POST.get('gender')
+            birthDate = request.POST.get('birth_date')
+            address = request.POST.get('address')
+            contactNumber = request.POST.get('contact_number')
+            email = request.POST.get('email')
+            username = request.POST.get('username')
+            password = request.POST.get('password')
+            confirmPassword = request.POST.get('confirm_password')
+
+            if password != confirmPassword:
+                messages.error(request, "Password and Confirm Password do not match.")
+                return redirect('add_user')
+
+            Users.objects.create(
+                full_name=fullName,
+                gender=Genders.objects.get(pk=gender), # SELECT 
+                birth_date=birthDate,
+                address=address,
+                contact_number=contactNumber,
+                email=email,
+                username=username,
+                password=make_password( password )
+            )
+
+            messages.success(request, 'User added successfully!')
+            return redirect('/user/add')
+        else:
+            genderObj = Genders.objects.all()
+
+            data = {
+                'genders': genderObj
+            }
+
+            return render(request, 'user/AddUser.html', data)
+
+    except Exception as e:
+        return HttpResponse(f'Error occurred during add user: {e}')
