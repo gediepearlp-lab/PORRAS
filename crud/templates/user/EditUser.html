@@ -1,0 +1,99 @@
+{% extends "layout/base.html" %}
+{% block 'title' %}Edit User{% endblock %}
+{% block 'content' %}
+{% include "include/sidebar.html" %}
+{% include "include/ToastMessage.html" %}
+
+<div class="p-2 sm:ml-64 mt-16 md:mt-14">
+  <div class="mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mx-auto">
+      <form action="/user/edit/{{ user.user_id }}/" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="col-span-2 md:col-span-1">
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Full Name:</label>
+            <input type="text" name="full_name" value="{{ user.full_name }}"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Gender:</label>
+            <select name="gender"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+              <option value="">Select Gender</option>
+              {% for gender in genders %}
+                <option value="{{ gender.gender_id }}"
+                  {% if gender.gender_id == user.gender.gender_id %}selected{% endif %}>
+                  {{ gender.gender }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Birth Date:</label>
+            <input type="date" name="birth_date" value="{{ user.birth_date }}"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Address:</label>
+            <input type="text" name="address" value="{{ user.address }}"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Contact Number:</label>
+            <input type="text" name="contact_number" value="{{ user.contact_number }}"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Profile Picture:</label>
+            {% if user.profile_pic %}
+              <img src="{{ user.profile_pic.url }}" alt="Current Profile"
+                class="w-20 h-20 rounded-full object-cover mb-2">
+              <p class="text-xs text-gray-500 mb-1">Current picture shown above. Upload a new one to replace it.</p>
+            {% endif %}
+            <input type="file" name="profile_pic"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Email:</label>
+            <input type="email" name="email" value="{{ user.email }}"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Username:</label>
+            <input type="text" name="username" value="{{ user.username }}"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Password: <span class="text-gray-400 font-normal">(leave blank to keep current)</span></label>
+            <input type="password" name="password"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-sm font-medium mb-2">Confirm Password:</label>
+            <input type="password" name="confirm_password"
+              class="bg-white mb-2 px-3 py-2.5 border border-gray-300 text-black block text-sm rounded-sm w-full focus:outline-none focus:ring-1 focus:ring-blue-600">
+          </div>
+
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <a href="/user/list/"
+            class="bg-white text-sm font-medium text-black px-3 py-2.5 rounded-sm shadow-sm hover:bg-gray-100 border border-gray-300">Back</a>
+          <button type="submit"
+            class="bg-green-600 hover:bg-green-700 text-sm font-medium text-white px-3 py-2.5 rounded-sm shadow-sm">Update User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
